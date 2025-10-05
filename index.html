@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procura-se.com</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .card-header {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .card-header img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-actions {
+            position: absolute;
+            top: 40px;
+            left: 170px;
+            padding: 8px;
+            transition: all 0.2s ease;
+        }
+        .card-actions:hover {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .card-actions svg {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-area">
+                <div class="logo"><img src="image/lupa.png" alt="Lupa" /></div>
+                <span class="site-title">Procura-se.com</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="active">Início</a>
+                <a href="cadastrar.html">Cadastrar</a>
+                <a href="busca.html">Buscar</a>
+                <a href="desaparecidos.html">Desaparecidos</a>
+                
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <h1>Ajude a Encontrar<br>Desaparecidos</h1>
+                <form class="search-box" autocomplete="off">
+                    <input type="text" placeholder="Nome ou cidade" aria-label="Nome ou cidade">
+                    <button type="submit">Buscar</button>
+                </form>
+            </section>
+
+            <section class="destaques" style="margin-top: 24px;">
+                <div style="background:#fff3cd;border:1px solid #ffeeba;color:#856404;border-radius:12px;padding:16px 18px;">
+                    <strong>Aviso importante:</strong> Se você tem alguma informação relevante, entre em contato imediatamente em <a href="mailto:contato@procurase.com" style="color:#856404;text-decoration:underline;">contato@procurase.com</a> ou pelo WhatsApp.
+                </div>
+            </section>
+
+            <section class="destaques">
+                <h2>Filtros rápidos</h2>
+                <div class="cards" style="gap:16px;">
+                    <div class="card" style="width:100%;max-width:340px;align-items:stretch;">
+                        <div class="info">
+                            <strong>Cidade</strong>
+                            <div style="margin-top:8px;">
+                                <select id="filtro-cidade" style="width:100%;padding:12px;border:1.5px solid #e0e0e0;border-radius:12px;background:#fafbfc;font-size:1rem;">
+                                    <option value="">Todas</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="width:100%;max-width:340px;align-items:stretch;">
+                        <div class="info">
+                            <strong>Faixa etária</strong>
+                            <div style="margin-top:8px;">
+                                <select id="filtro-idade" style="width:100%;padding:12px;border:1.5px solid #e0e0e0;border-radius:12px;background:#fafbfc;font-size:1rem;">
+                                    <option value="">Todas</option>
+                                    <option value="0-12">0-12</option>
+                                    <option value="13-17">13-17</option>
+                                    <option value="18-29">18-29</option>
+                                    <option value="30-44">30-44</option>
+                                    <option value="45-59">45-59</option>
+                                    <option value="60+">60+</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="width:100%;max-width:220px;justify-content:center;">
+                        <button id="btn-filtrar" style="width:100%;padding:12px 0;background:#2563eb;color:#fff;border:none;border-radius:12px;font-weight:600;cursor:pointer;">Ver resultados</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="destaques">
+                <h2>Estatísticas</h2>
+                <div class="cards" id="stats-cards">
+                    <div class="card">
+                        <div class="info">
+                            <strong>Total de desaparecidos</strong>
+                            <div id="stats-total">--</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="info">
+                            <strong>Cidades diferentes</strong>
+                            <div id="stats-cidades">--</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="info">
+                            <strong>Faixa etária</strong>
+                            <div id="stats-idade">--</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="destaques">
+                <h2>Últimos cadastrados</h2>
+                <div class="cards" id="ultimos-cadastrados"></div>
+            </section>
+
+            <section class="destaques">
+                <h2>Destaques</h2>
+                <div id="carrossel" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;">
+                    <!-- Itens do carrossel inseridos via JS -->
+                </div>
+            </section>
+
+            <section class="destaques">
+                <h2>Como ajudar</h2>
+                <div class="cards">
+                    <div class="card" style="width:280px;align-items:flex-start;">
+                        <div class="info">
+                            <strong>1. Verifique informações</strong>
+                            <div>Leia os detalhes do caso e confirme dados relevantes.</div>
+                        </div>
+                    </div>
+                    <div class="card" style="width:280px;align-items:flex-start;">
+                        <div class="info">
+                            <strong>2. Compartilhe</strong>
+                            <div>Divulgue os casos nas redes sociais com responsabilidade.</div>
+                        </div>
+                    </div>
+                    <div class="card" style="width:280px;align-items:flex-start;">
+                        <div class="info">
+                            <strong>3. Acione autoridades</strong>
+                            <div>Em caso de avistamento, contate imediatamente as autoridades locais.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="footer-left">Contato</div>
+            <div class="footer-center">Direitos autorais</div>
+            <div class="footer-right">
+                <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a7.5 7.5 0 0 1 13 0"/></svg></span>
+                <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 15h8M8 12h8M8 9h8"/></svg></span>
+                <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8a6 6 0 0 1-8 0"/></svg></span>
+            </div>
+        </footer>
+    </div>
+    <script src="js/database.js"></script>
+    <script src="js/sistema-global.js"></script>
+    <script src="js/excluir-desaparecido.js"></script>
+    <script>
+    (function() {
+        // Preenche busca rápida redirecionando para busca.html?q=
+        const form = document.querySelector('.search-box');
+        const input = form?.querySelector('input');
+        form?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const q = (input?.value || '').trim();
+            const url = 'busca.html' + (q ? ('?q=' + encodeURIComponent(q)) : '');
+            window.location.href = url;
+        });
+
+        // Carrega estatísticas e popular filtros/carrossel/últimos
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Aguarda inicialização global
+                if (window.aguardarSistemaInicializado) {
+                    await window.aguardarSistemaInicializado();
+                }
+                const stats = await window.getStatsDesaparecidos?.();
+                if (stats) {
+                    const totalEl = document.getElementById('stats-total');
+                    const cidadesEl = document.getElementById('stats-cidades');
+                    const idadeEl = document.getElementById('stats-idade');
+                    if (totalEl) totalEl.textContent = String(stats.total ?? '--');
+                    if (cidadesEl) cidadesEl.textContent = String(stats.cidades ?? '--');
+                    if (idadeEl) {
+                        const min = stats.idades?.min ?? '--';
+                        const max = stats.idades?.max ?? '--';
+                        idadeEl.textContent = `${min} - ${max}`;
+                    }
+                }
+
+                // Carrega últimos cadastrados (6 mais recentes)
+                const listaEl = document.getElementById('ultimos-cadastrados');
+                const carrosselEl = document.getElementById('carrossel');
+                const filtroCidade = document.getElementById('filtro-cidade');
+                const filtroIdade = document.getElementById('filtro-idade');
+                const btnFiltrar = document.getElementById('btn-filtrar');
+                if ((listaEl || carrosselEl || filtroCidade) && window.Database && typeof window.Database.getAll === 'function') {
+                    const todos = await window.Database.getAll('desaparecidos');
+                    const ultimos = [...todos]
+                        .sort((a,b) => new Date(b.dataCadastro) - new Date(a.dataCadastro))
+                        .slice(0, 6);
+                    if (listaEl) {
+                        listaEl.innerHTML = ultimos.map(item => `
+                            <div class="card">
+                                <img src="${item.foto}" alt="${item.nome}">
+                                <div class="info">
+                                    <strong>${item.nome}</strong>
+                                    <div>${item.idade} anos • ${item.cidade}</div>
+                                    <div>Desaparecido em: ${(new Date(item.dataDesaparecimento)).toLocaleDateString('pt-BR')}</div>
+                                </div>
+                                <div class="links">
+                                    <a href="desaparecidos.html">Ver lista</a>
+                                    <a href="busca.html?q=${encodeURIComponent(item.nome)}">Buscar por nome</a>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+
+                    if (carrosselEl) {
+                        const destaques = [...todos]
+                          .sort((a,b) => new Date(b.dataCadastro) - new Date(a.dataCadastro))
+                          .slice(0, 10);
+                        carrosselEl.innerHTML = destaques.map(item => `
+                            <div style="min-width:260px;scroll-snap-align:start;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.06);padding:12px;">
+                                <img src="${item.foto}" alt="${item.nome}" style="width:100%;height:160px;object-fit:cover;border-radius:12px;">
+                                <div style="margin-top:8px;">
+                                    <strong>${item.nome}</strong>
+                                    <div style="color:#444;">${item.idade} anos • ${item.cidade}</div>
+                                </div>
+                                <div style="margin-top:8px;display:flex;gap:10px;">
+                                    <button onclick="navigator.clipboard.writeText(location.origin + '/busca.html?q='+encodeURIComponent('${item.nome}'))" style="padding:8px 12px;border:none;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer;font-weight:600;">Compartilhar</button>
+                                    <a href="desaparecidos.html" style="padding:8px 12px;border:none;border-radius:10px;background:#f0f4ff;color:#1746b3;text-decoration:none;font-weight:600;">Ver lista</a>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+
+                    if (filtroCidade) {
+                        const cidades = Array.from(new Set(todos.map(x => x.cidade))).sort();
+                        filtroCidade.innerHTML = '<option value="">Todas</option>' + cidades.map(c => `<option value="${c}">${c}</option>`).join('');
+                    }
+
+                    if (btnFiltrar) {
+                        btnFiltrar.addEventListener('click', () => {
+                            const cidade = filtroCidade?.value || '';
+                            const faixa = filtroIdade?.value || '';
+                            const params = new URLSearchParams();
+                            if (cidade) params.set('cidade', cidade);
+                            if (faixa) params.set('faixa', faixa);
+                            window.location.href = 'desaparecidos.html' + (params.toString() ? ('?' + params.toString()) : '');
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error('Erro ao carregar dados iniciais:', err);
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

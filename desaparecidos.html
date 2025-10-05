@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos os Desaparecidos - Procura-se</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .desaparecidos-section {
+            padding: 2rem 0;
+        }
+
+        .desaparecidos-section h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 0 1rem;
+        }
+
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        .filtro-grupo {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filtro-grupo label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .filtro-grupo select,
+        .filtro-grupo input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .filtro-acoes {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }
+
+        .filtro-acoes button {
+            padding: 0.5rem 1rem;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .filtro-acoes button.limpar {
+            background-color: #f1f1f1;
+            color: #333;
+        }
+
+        .sem-resultados {
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .paginacao {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .paginacao button {
+            padding: 0.5rem 1rem;
+            background-color: #f1f1f1;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .paginacao button.ativo {
+            background-color: #1a73e8;
+            color: white;
+        }
+
+        .card-header {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-actions {
+            position: absolute;
+            top: 40px;
+            left: 170px;
+            padding: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .card-actions:hover {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-actions svg {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-area">
+                <div class="logo"><img src="image/lupa.png" alt="Lupa" /></div>
+                <span class="site-title">Procura-se</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Início</a>
+                <a href="cadastrar.html">Cadastrar</a>
+                <a href="busca.html">Buscar</a>
+                <a href="desaparecidos.html" class="active">Desaparecidos</a>
+                
+            </nav>
+        </header>
+        <main>
+            <section class="desaparecidos-section">
+                <h1 style="margin-left: 15px;">Todos os Desaparecidos</h1>
+
+                <div class="filtros">
+                    <div class="filtro-grupo">
+                        <label for="filtro-cidade">Cidade</label>
+                        <select id="filtro-cidade">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="filtro-grupo">
+                        <label for="filtro-data-inicio">Data de desaparecimento (início)</label>
+                        <input type="date" id="filtro-data-inicio">
+                    </div>
+                    <div class="filtro-grupo">
+                        <label for="filtro-data-fim">Data de desaparecimento (fim)</label>
+                        <input type="date" id="filtro-data-fim">
+                    </div>
+                    <div class="filtro-acoes">
+                        <button id="btn-filtrar">Filtrar</button>
+                        <button id="btn-limpar" class="limpar">Limpar</button>
+                    </div>
+                </div>
+
+                <div id="resultados" class="cards">
+                    <!-- Os resultados serão inseridos aqui via JavaScript -->
+                </div>
+
+                <div id="paginacao" class="paginacao">
+                    <!-- Botões de paginação serão inseridos aqui via JavaScript -->
+                </div>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="footer-left">Contato</div>
+            <div class="footer-center">Direitos autorais</div>
+            <div class="footer-right">
+                <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="7" r="4" />
+                        <path d="M5.5 21a7.5 7.5 0 0 1 13 0" /></svg></span>
+                <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M8 15h8M8 12h8M8 9h8" /></svg></span>
+                <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M16 8a6 6 0 0 1-8 0" /></svg></span>
+            </div>
+        </footer>
+    </div>
+    <script src="js/database.js"></script>
+    <script src="js/sistema-global.js"></script>
+    <script src="js/excluir-desaparecido.js"></script>
+    <script src="js/desaparecidos.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,194 @@
+{
+  "desaparecidos": [
+    {
+      "id": 1,
+      "nome": "Maria Silva Santos",
+      "idade": 25,
+      "cidade": "São Paulo",
+      "dataDesaparecimento": "2024-01-15T10:30:00.000Z",
+      "dataCadastro": "2024-01-16T08:00:00.000Z",
+      "foto": "image/25anos.png",
+      "descricao": "Maria desapareceu após sair de casa para trabalhar. Usava blusa azul e calça jeans.",
+      "contato": "familia@email.com",
+      "telefone": "(11) 99999-9999",
+      "caracteristicas": {
+        "altura": "1.65m",
+        "peso": "60kg",
+        "corCabelo": "Castanho",
+        "corOlhos": "Castanhos",
+        "vestimenta": "Blusa azul, calça jeans azul, tênis branco"
+      }
+    },
+    {
+      "id": 2,
+      "nome": "João Pedro Oliveira",
+      "idade": 32,
+      "cidade": "Rio de Janeiro",
+      "dataDesaparecimento": "2024-01-20T14:15:00.000Z",
+      "dataCadastro": "2024-01-21T09:30:00.000Z",
+      "foto": "image/32anos.png",
+      "descricao": "João não retornou do trabalho na sexta-feira. Última vez visto saindo do escritório.",
+      "contato": "irmao@email.com",
+      "telefone": "(21) 88888-8888",
+      "caracteristicas": {
+        "altura": "1.75m",
+        "peso": "75kg",
+        "corCabelo": "Preto",
+        "corOlhos": "Castanhos",
+        "vestimenta": "Camisa branca, calça social preta, sapato preto"
+      }
+    },
+    {
+      "id": 3,
+      "nome": "Ana Carolina Ferreira",
+      "idade": 18,
+      "cidade": "Belo Horizonte",
+      "dataDesaparecimento": "2024-02-01T16:45:00.000Z",
+      "dataCadastro": "2024-02-02T10:15:00.000Z",
+      "foto": "image/18anos.png",
+      "descricao": "Ana saiu para encontrar amigos e não retornou. Família muito preocupada.",
+      "contato": "mae@email.com",
+      "telefone": "(31) 77777-7777",
+      "caracteristicas": {
+        "altura": "1.60m",
+        "peso": "55kg",
+        "corCabelo": "Loiro",
+        "corOlhos": "Azuis",
+        "vestimenta": "Vestido rosa, sandália branca"
+      }
+    },
+    {
+      "id": 4,
+      "nome": "Carlos Eduardo Souza",
+      "idade": 45,
+      "cidade": "Salvador",
+      "dataDesaparecimento": "2024-02-05T08:20:00.000Z",
+      "dataCadastro": "2024-02-06T07:45:00.000Z",
+      "foto": "image/45anos.png",
+      "descricao": "Carlos saiu para caminhar pela manhã e não retornou. Tem problemas de memória.",
+      "contato": "esposa@email.com",
+      "telefone": "(71) 66666-6666",
+      "caracteristicas": {
+        "altura": "1.70m",
+        "peso": "80kg",
+        "corCabelo": "Grisalho",
+        "corOlhos": "Castanhos",
+        "vestimenta": "Camiseta branca, bermuda azul, chinelo"
+      }
+    },
+    {
+      "id": 5,
+      "nome": "Lucia Mendes Costa",
+      "idade": 28,
+      "cidade": "Porto Alegre",
+      "dataDesaparecimento": "2024-02-10T19:30:00.000Z",
+      "dataCadastro": "2024-02-11T08:20:00.000Z",
+      "foto": "image/28anos.jpg",
+      "descricao": "Lucia não apareceu para o jantar com a família. Última mensagem às 18h.",
+      "contato": "marido@email.com",
+      "telefone": "(51) 55555-5555",
+      "caracteristicas": {
+        "altura": "1.62m",
+        "peso": "58kg",
+        "corCabelo": "Castanho escuro",
+        "corOlhos": "Verdes",
+        "vestimenta": "Blusa vermelha, saia preta, salto alto"
+      }
+    },
+    {
+      "id": 6,
+      "nome": "Roberto Alves Lima",
+      "idade": 35,
+      "cidade": "Recife",
+      "dataDesaparecimento": "2024-02-12T12:00:00.000Z",
+      "dataCadastro": "2024-02-13T09:10:00.000Z",
+      "foto": "image/35anos.jpg",
+      "descricao": "Roberto saiu para almoçar e não retornou ao trabalho. Carro encontrado abandonado.",
+      "contato": "chefe@email.com",
+      "telefone": "(81) 44444-4444",
+      "caracteristicas": {
+        "altura": "1.78m",
+        "peso": "85kg",
+        "corCabelo": "Preto",
+        "corOlhos": "Castanhos",
+        "vestimenta": "Camisa polo azul, calça jeans, tênis esportivo"
+      }
+    },
+    {
+      "id": 7,
+      "nome": "Fernanda Rodrigues",
+      "idade": 22,
+      "cidade": "Fortaleza",
+      "dataDesaparecimento": "2024-02-15T21:00:00.000Z",
+      "dataCadastro": "2024-02-16T06:30:00.000Z",
+      "foto": "image/22anos.jpg",
+      "descricao": "Fernanda saiu para uma festa e não retornou. Amigas não sabem onde ela foi.",
+      "contato": "pais@email.com",
+      "telefone": "(85) 33333-3333",
+      "caracteristicas": {
+        "altura": "1.58m",
+        "peso": "52kg",
+        "corCabelo": "Ruivo",
+        "corOlhos": "Castanhos",
+        "vestimenta": "Vestido preto, salto alto preto"
+      }
+    },
+    {
+      "id": 8,
+      "nome": "Marcos Antonio Silva",
+      "idade": 40,
+      "cidade": "Brasília",
+      "dataDesaparecimento": "2024-02-18T07:30:00.000Z",
+      "dataCadastro": "2024-02-19T08:45:00.000Z",
+      "foto": "image/45anos.png",
+      "descricao": "Marcos não apareceu para o trabalho. Sempre pontual, nunca faltou.",
+      "contato": "rh@empresa.com",
+      "telefone": "(61) 22222-2222",
+      "caracteristicas": {
+        "altura": "1.72m",
+        "peso": "78kg",
+        "corCabelo": "Castanho",
+        "corOlhos": "Azuis",
+        "vestimenta": "Terno cinza, camisa branca, gravata azul"
+      }
+    },
+    {
+      "id": 9,
+      "nome": "Patricia Santos Oliveira",
+      "idade": 30,
+      "cidade": "Manaus",
+      "dataDesaparecimento": "2024-02-20T15:45:00.000Z",
+      "dataCadastro": "2024-02-21T11:20:00.000Z",
+      "foto": "image/30anos.jpg",
+      "descricao": "Patricia saiu para fazer compras e não retornou. Carro foi encontrado no shopping.",
+      "contato": "irma@email.com",
+      "telefone": "(92) 11111-1111",
+      "caracteristicas": {
+        "altura": "1.65m",
+        "peso": "62kg",
+        "corCabelo": "Loiro",
+        "corOlhos": "Castanhos",
+        "vestimenta": "Blusa rosa, calça branca, sandália bege"
+      }
+    },
+    {
+      "id": 10,
+      "nome": "Diego Henrique Costa",
+      "idade": 26,
+      "cidade": "Curitiba",
+      "dataDesaparecimento": "2024-02-22T20:15:00.000Z",
+      "dataCadastro": "2024-02-23T09:00:00.000Z",
+      "foto": "image/26anos.jpg",
+      "descricao": "Diego saiu para encontrar amigos e não retornou. Última localização conhecida no centro.",
+      "contato": "namorada@email.com",
+      "telefone": "(41) 99999-0000",
+      "caracteristicas": {
+        "altura": "1.80m",
+        "peso": "75kg",
+        "corCabelo": "Preto",
+        "corOlhos": "Castanhos",
+        "vestimenta": "Camiseta preta, calça jeans, tênis branco"
+      }
+    }
+  ]
+}

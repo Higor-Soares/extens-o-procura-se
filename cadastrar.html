@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar - Procura-se</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-area">
+                <div class="logo"><img src="image/lupa.png" alt="Lupa" /></div>
+                <span class="site-title">Procura-se</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Início</a>
+                <a href="cadastrar.html" class="active">Cadastrar</a>
+                <a href="busca.html">Buscar</a>
+                <a href="desaparecidos.html">Desaparecidos</a>
+                
+            </nav>
+        </header>
+        <main>
+            <section class="form-section">
+                <h1>Cadastrar Desaparecido</h1>
+                <form class="cadastro-form">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite o nome completo" required>
+
+                    <div class="duplo">
+                        <div>
+                            <label for="nascimento">Data de nascimento</label>
+                            <input type="date" id="nascimento" name="nascimento" required>
+                        </div>
+                        <div>
+                            <label for="idade">Idade</label>
+                            <input type="number" id="idade" name="idade" placeholder="Digite a idade" min="0" required>
+                        </div>
+                    </div>
+
+                    <label for="cidade">Cidade</label>
+                    <input type="text" id="cidade" name="cidade" placeholder="Digite a cidade" required>
+
+                    <label for="dataDesaparecimento">Data do desaparecimento</label>
+                    <input type="date" id="dataDesaparecimento" name="dataDesaparecimento" required>
+
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao" placeholder="Descreva o caso e informações relevantes" rows="4" required></textarea>
+
+                    <div class="duplo">
+                        <div>
+                            <label for="contato">Contato (e-mail)</label>
+                            <input type="email" id="contato" name="contato" placeholder="email@exemplo.com" required>
+                        </div>
+                        <div>
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" inputmode="tel" maxlength="15" data-mask="telefone" required>
+                        </div>
+                    </div>
+
+                    <fieldset style="margin-top: 1rem;">
+                        <legend>Características</legend>
+                        <div class="duplo">
+                            <div>
+                                <label for="altura">Altura</label>
+                                <input type="text" id="altura" name="altura" placeholder="Ex.: 1.70m" inputmode="decimal" maxlength="6" data-mask="altura">
+                            </div>
+                            <div>
+                                <label for="peso">Peso</label>
+                                <input type="text" id="peso" name="peso" placeholder="Ex.: 70kg" inputmode="decimal" maxlength="6" data-mask="peso">
+                            </div>
+                        </div>
+                        <div class="duplo">
+                            <div>
+                                <label for="corCabelo">Cor do cabelo</label>
+                                <input type="text" id="corCabelo" name="corCabelo" placeholder="Ex.: Castanho">
+                            </div>
+                            <div>
+                                <label for="corOlhos">Cor dos olhos</label>
+                                <input type="text" id="corOlhos" name="corOlhos" placeholder="Ex.: Castanhos">
+                            </div>
+                        </div>
+                        <label for="vestimenta">Vestimenta</label>
+                        <input type="text" id="vestimenta" name="vestimenta" placeholder="Descreva a vestimenta">
+                    </fieldset>
+
+                    <label for="foto">Foto</label>
+                    <input type="file" id="foto" name="foto" accept="image/*">
+
+                    <button type="submit">Cadastrar</button>
+                </form>
+
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="footer-left">Contato</div>
+            <div class="footer-center">Direitos autorais</div>
+            <div class="footer-right">
+                <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a7.5 7.5 0 0 1 13 0"/></svg></span>
+                <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 15h8M8 12h8M8 9h8"/></svg></span>
+                <span class="icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8a6 6 0 0 1-8 0"/></svg></span>
+            </div>
+        </footer>
+    </div>
+    <script src="js/database.js"></script>
+    <script src="js/sistema-global.js"></script>
+    <script src="js/cadastrar.js"></script>
+</body>
+</html>
